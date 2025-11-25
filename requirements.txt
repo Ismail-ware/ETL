@@ -1,0 +1,4 @@
+requests>=2.25.1
+tqdm>=4.60.0
+mysql-connector-python>=8.0.0
+pandas>=2.0.0

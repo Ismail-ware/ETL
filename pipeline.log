@@ -1,0 +1,93 @@
+2025-11-26 05:14:53 - pipeline - INFO - __init__:46 - DRY-RUN MODE enabled - no changes will be made
+2025-11-26 05:14:53 - pipeline - INFO - __init__:80 - Pipeline initialization complete
+2025-11-26 05:14:53 - pipeline - INFO - run:92 - BIG FIVE PERSONALITY DATA PIPELINE - START
+2025-11-26 05:14:53 - pipeline - INFO - run:98 - [Pre-flight] Testing runtime resources...
+2025-11-26 05:14:53 - pipeline - INFO - _run_preflight_checks:171 - Testing database connection...
+2025-11-26 05:14:53 - pipeline - INFO - _run_preflight_checks:190 - All pre-flight checks passed
+2025-11-26 05:14:53 - pipeline - INFO - run:102 - Dry-run completed - all checks passed
+2025-11-26 05:15:20 - pipeline - INFO - __init__:46 - DRY-RUN MODE enabled - no changes will be made
+2025-11-26 05:15:20 - pipeline - INFO - __init__:80 - Pipeline initialization complete
+2025-11-26 05:15:20 - pipeline - INFO - run:92 - BIG FIVE PERSONALITY DATA PIPELINE - START
+2025-11-26 05:15:20 - pipeline - INFO - run:98 - [Pre-flight] Testing runtime resources...
+2025-11-26 05:15:20 - pipeline - INFO - _run_preflight_checks:171 - Testing database connection...
+2025-11-26 05:15:20 - pipeline - INFO - _run_preflight_checks:190 - All pre-flight checks passed
+2025-11-26 05:15:20 - pipeline - INFO - run:102 - Dry-run completed - all checks passed
+2025-11-26 05:22:50 - pipeline - INFO - __init__:46 - DRY-RUN MODE enabled - no changes will be made
+2025-11-26 05:22:50 - pipeline - INFO - __init__:80 - Pipeline initialization complete
+2025-11-26 05:22:50 - pipeline - INFO - run:92 - BIG FIVE PERSONALITY DATA PIPELINE - START
+2025-11-26 05:22:50 - pipeline - INFO - run:98 - [Pre-flight] Testing runtime resources...
+2025-11-26 05:22:50 - pipeline - INFO - _run_preflight_checks:171 - Testing database connection...
+2025-11-26 05:22:50 - pipeline - INFO - _run_preflight_checks:190 - All pre-flight checks passed
+2025-11-26 05:22:50 - pipeline - INFO - run:102 - Dry-run completed - all checks passed
+2025-11-26 05:24:31 - pipeline - INFO - __init__:46 - DRY-RUN MODE enabled - no changes will be made
+2025-11-26 05:24:31 - pipeline - INFO - __init__:80 - Pipeline initialization complete
+2025-11-26 05:24:31 - pipeline - INFO - run:92 - BIG FIVE PERSONALITY DATA PIPELINE - START
+2025-11-26 05:24:31 - pipeline - INFO - run:98 - [Pre-flight] Testing runtime resources...
+2025-11-26 05:24:31 - pipeline - INFO - _run_preflight_checks:171 - Testing database connection...
+2025-11-26 05:24:31 - pipeline - INFO - _run_preflight_checks:190 - All pre-flight checks passed
+2025-11-26 05:24:31 - pipeline - INFO - run:102 - Dry-run completed - all checks passed
+2025-11-26 05:24:31 - pipeline.database - INFO - initialize_pool:75 - Initializing DB connection pool (host=x, port=3306, size=5)
+2025-11-26 05:24:31 - pipeline.database - ERROR - initialize_pool:96 - Failed to initialize connection pool
+Traceback (most recent call last):
+  File "/Users/ismail/data-engineer-takehome-ismail/src/libs/database/connection.py", line 81, in initialize_pool
+    cls._pool = MySQLConnectionPool(
+                ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ismail/data-engineer-takehome-ismail/tests/test_validator_and_connection.py", line 77, in fake_pool_constructor
+    raise MySQLError("boom")
+mysql.connector.errors.Error: boom
+2025-11-26 05:24:31 - pipeline.database - INFO - initialize_pool:75 - Initializing DB connection pool (host=x, port=3306, size=1)
+2025-11-26 05:24:31 - pipeline.database - INFO - destroy_pool:109 - Destroying DB connection pool...
+2025-11-26 05:24:31 - pipeline.database - INFO - initialize_pool:75 - Initializing DB connection pool (host=x, port=3306, size=1)
+2025-11-26 05:24:31 - pipeline.database - ERROR - test_connection:179 - Database connection test failed
+Traceback (most recent call last):
+  File "/Users/ismail/data-engineer-takehome-ismail/src/libs/database/connection.py", line 176, in test_connection
+    raise DatabaseConnectionError("Unexpected test query result")
+src.libs.utils.exceptions.DatabaseConnectionError: Unexpected test query result
+2025-11-26 05:28:04 - pipeline - INFO - __init__:46 - DRY-RUN MODE enabled - no changes will be made
+2025-11-26 05:28:04 - pipeline - INFO - __init__:80 - Pipeline initialization complete
+2025-11-26 05:28:04 - pipeline - INFO - run:92 - BIG FIVE PERSONALITY DATA PIPELINE - START
+2025-11-26 05:28:04 - pipeline - INFO - run:98 - [Pre-flight] Testing runtime resources...
+2025-11-26 05:28:04 - pipeline - INFO - _run_preflight_checks:171 - Testing database connection...
+2025-11-26 05:28:04 - pipeline - INFO - _run_preflight_checks:190 - All pre-flight checks passed
+2025-11-26 05:28:04 - pipeline - INFO - run:102 - Dry-run completed - all checks passed
+2025-11-26 05:28:04 - pipeline.database - INFO - initialize_pool:75 - Initializing DB connection pool (host=x, port=3306, size=5)
+2025-11-26 05:28:04 - pipeline.database - ERROR - initialize_pool:96 - Failed to initialize connection pool
+Traceback (most recent call last):
+  File "/Users/ismail/data-engineer-takehome-ismail/src/libs/database/connection.py", line 81, in initialize_pool
+    cls._pool = MySQLConnectionPool(
+                ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ismail/data-engineer-takehome-ismail/tests/test_validator_and_connection.py", line 77, in fake_pool_constructor
+    raise MySQLError("boom")
+mysql.connector.errors.Error: boom
+2025-11-26 05:28:04 - pipeline.database - INFO - initialize_pool:75 - Initializing DB connection pool (host=x, port=3306, size=1)
+2025-11-26 05:28:04 - pipeline.database - INFO - destroy_pool:109 - Destroying DB connection pool...
+2025-11-26 05:28:04 - pipeline.database - INFO - initialize_pool:75 - Initializing DB connection pool (host=x, port=3306, size=1)
+2025-11-26 05:28:04 - pipeline.database - ERROR - test_connection:179 - Database connection test failed
+Traceback (most recent call last):
+  File "/Users/ismail/data-engineer-takehome-ismail/src/libs/database/connection.py", line 176, in test_connection
+    raise DatabaseConnectionError("Unexpected test query result")
+src.libs.utils.exceptions.DatabaseConnectionError: Unexpected test query result
+2025-11-26 05:29:56 - pipeline - INFO - __init__:46 - DRY-RUN MODE enabled - no changes will be made
+2025-11-26 05:29:56 - pipeline - INFO - __init__:80 - Pipeline initialization complete
+2025-11-26 05:29:56 - pipeline - INFO - run:92 - BIG FIVE PERSONALITY DATA PIPELINE - START
+2025-11-26 05:29:56 - pipeline - INFO - run:98 - [Pre-flight] Testing runtime resources...
+2025-11-26 05:29:56 - pipeline - INFO - _run_preflight_checks:171 - Testing database connection...
+2025-11-26 05:29:56 - pipeline - INFO - _run_preflight_checks:190 - All pre-flight checks passed
+2025-11-26 05:29:56 - pipeline - INFO - run:102 - Dry-run completed - all checks passed
+2025-11-26 05:29:56 - pipeline.database - INFO - initialize_pool:75 - Initializing DB connection pool (host=x, port=3306, size=5)
+2025-11-26 05:29:56 - pipeline.database - ERROR - initialize_pool:96 - Failed to initialize connection pool
+Traceback (most recent call last):
+  File "/Users/ismail/data-engineer-takehome-ismail/src/libs/database/connection.py", line 81, in initialize_pool
+    cls._pool = MySQLConnectionPool(
+                ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ismail/data-engineer-takehome-ismail/tests/test_validator_and_connection.py", line 77, in fake_pool_constructor
+    raise MySQLError("boom")
+mysql.connector.errors.Error: boom
+2025-11-26 05:29:56 - pipeline.database - INFO - initialize_pool:75 - Initializing DB connection pool (host=x, port=3306, size=1)
+2025-11-26 05:29:56 - pipeline.database - INFO - destroy_pool:109 - Destroying DB connection pool...
+2025-11-26 05:29:56 - pipeline.database - INFO - initialize_pool:75 - Initializing DB connection pool (host=x, port=3306, size=1)
+2025-11-26 05:29:56 - pipeline.database - ERROR - test_connection:179 - Database connection test failed
+Traceback (most recent call last):
+  File "/Users/ismail/data-engineer-takehome-ismail/src/libs/database/connection.py", line 176, in test_connection
+    raise DatabaseConnectionError("Unexpected test query result")
+src.libs.utils.exceptions.DatabaseConnectionError: Unexpected test query result
