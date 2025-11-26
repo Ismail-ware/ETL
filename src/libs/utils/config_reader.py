@@ -80,7 +80,7 @@ class ConfigReader:
         # Validate database port
         db_port = self.get('database_params.port')
         try:
-            db_port = int(db_port)  # coerce string to int
+            db_port = int(db_port)
         except (ValueError, TypeError):
             raise ValidationError(f"Database port must be an integer, got {db_port}")
 

@@ -16,10 +16,8 @@ def _is_within_directory(directory: Path, target: Path) -> bool:
     try:
         directory_resolved = directory.resolve()
         target_resolved = target.resolve()
-        # Use common_path for robust checking
         return directory_resolved in target_resolved.parents or directory_resolved == target_resolved
     except (ValueError, RuntimeError):
-        # Resolution failed or paths on different drives
         return False
 
 

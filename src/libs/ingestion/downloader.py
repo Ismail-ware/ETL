@@ -19,7 +19,7 @@ _NON_RETRIABLE_STATUS: Set[int] = {400, 401, 403, 404, 422}
 
 class FileDownloader:
     """
-    Robust file downloader with:
+    File downloader with:
       - requests.Session reuse
       - context-managed response (ensures connection return)
       - consistent chunk sizing
@@ -38,7 +38,7 @@ class FileDownloader:
         verify_ssl: bool = True,
         chunk_size: int = 65536,
         max_download_mb: int = 5000,
-        progress: Optional[bool] = None,  # None => auto detect via isatty
+        progress: Optional[bool] = None,
         session: Optional[requests.Session] = None,
     ):
         if chunk_size <= 0:
@@ -158,17 +158,15 @@ class FileDownloader:
                                 f.flush()
                                 os.fsync(f.fileno())
                         except Exception:
-                            # Ensure partial tmp file cleaned (but don't mask the real exception)
                             raise
 
                 logger.info("Downloaded to temp path: %s", tmp_path)
 
-                # Validate checksum (compute on tmp_path) if provided
+                # Validate checksum
                 if expected_checksum:
                     try:
                         FileValidator.verify_checksum(tmp_path, expected_checksum, chunk_size=self.chunk_size)
                     except ValidationError as e:
-                        # Wrap validation error so retry logic treats it explicitly but final error will be DownloadError
                         raise DownloadError(f"Checksum verification failed for {url}: {e}") from e
 
                 # Atomic move into final location
@@ -181,7 +179,7 @@ class FileDownloader:
                 last_exc = exc
                 logger.warning("Download attempt %d failed: %s", attempt, exc)
 
-                # best-effort cleanup of tmp file
+                # Cleanup of tmp file
                 try:
                     if tmp_path.exists():
                         tmp_path.unlink()
@@ -194,11 +192,8 @@ class FileDownloader:
                     time.sleep(backoff)
                     continue
                 else:
-                    # Final failure: raise DownloadError if not already one
                     if not isinstance(exc, DownloadError):
                         raise DownloadError(f"Download failed after {attempt} attempts: {exc}") from exc
                     raise
-
-        # unreachable, but keep to satisfy type-checkers
         raise DownloadError("Unexpected failure: max retries exceeded.")
 

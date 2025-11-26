@@ -50,11 +50,8 @@ class DataLoader:
     @staticmethod
     def _validate_schema_config(schema_config: List[Any]) -> List[Tuple[str, str]]:
         """Validate COLUMN_DEFINITIONS format and sanitize."""
-        # Assume schema_config has been validated by ConfigReader; we still
-        # sanitize types and names here.
         validated = []
         for idx, item in enumerate(schema_config):
-            # Assume structure (name, type) is valid; sanitize values
             name, dtype = item
             validated.append((name.strip(), DataLoader._sanitize_dtype(dtype)))
         return validated

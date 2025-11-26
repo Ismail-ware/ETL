@@ -17,11 +17,9 @@ def setup_logging(config_obj: Any) -> logging.Logger:
         Configured logger instance
     """
     
-    # 1. Access settings from the passed config object
+    # Access settings from the passed config object
     LOG_LEVEL_STR = config_obj.get('logging.level', 'INFO').upper()
     LOG_FILE = Path(config_obj.get('logging.file', 'pipeline.log'))
-    
-    # Convert string level to logging constant
     LOG_LEVEL = getattr(logging, LOG_LEVEL_STR, logging.INFO)
 
     # Create logger
@@ -50,7 +48,6 @@ def setup_logging(config_obj: Any) -> logging.Logger:
         maxBytes=10*1024*1024,  # 10 MB
         backupCount=5
     )
-    # Often, file logs are set to DEBUG to capture everything
     file_handler.setLevel(logging.DEBUG) 
     file_formatter = logging.Formatter(
         '%(asctime)s - %(name)s - %(levelname)s - %(funcName)s:%(lineno)d - %(message)s',
@@ -62,7 +59,7 @@ def setup_logging(config_obj: Any) -> logging.Logger:
     logger.addHandler(console_handler)
     logger.addHandler(file_handler)
 
-    # Prevent logs from being propagated to the root logger (avoid duplicates)
+    # Prevent logs from being propagated to the root logger 
     logger.propagate = False
     
     return logger

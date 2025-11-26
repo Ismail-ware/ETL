@@ -22,7 +22,7 @@ class DatabaseParams:
     database: str
     pool_size: int = 5
     charset: str = "utf8mb4"
-    allow_local_infile: bool = True  # Assumes secure environment
+    allow_local_infile: bool = True  # Assumes highly secured environment
 
 
 class DatabaseConnection:
@@ -30,7 +30,7 @@ class DatabaseConnection:
     Thread-safe MySQL connection pool manager with:
     - Strict config validation
     - Safe pool re-init logic
-    - Safe teardown (no private API usage)
+    - Safe teardown
     - Context managers for connection + cursor
     """
 
@@ -38,9 +38,7 @@ class DatabaseConnection:
     _pool_params: Optional[DatabaseParams] = None
     _init_lock = threading.Lock()
 
-    # ----------------------------------------------------------------------
     # VALIDATION
-    # ----------------------------------------------------------------------
     @classmethod
     def _validate_db_params(cls, config_obj: Dict[str, Any]) -> DatabaseParams:
         db_params = config_obj.get("database_params", {})
@@ -54,9 +52,8 @@ class DatabaseConnection:
 
         return DatabaseParams(**db_params)
 
-    # ----------------------------------------------------------------------
+
     # POOL INITIALIZATION
-    # ----------------------------------------------------------------------
     @classmethod
     def initialize_pool(cls, config_obj: Any) -> None:
         params = cls._validate_db_params(config_obj)
@@ -84,7 +81,7 @@ class DatabaseConnection:
                     host=params.host,
                     port=params.port,
                     user=params.user,
-                    password=params.password,   # not logged
+                    password=params.password,   
                     database=params.database,
                     charset=params.charset,
                     allow_local_infile=params.allow_local_infile,
@@ -96,9 +93,7 @@ class DatabaseConnection:
                 logger.exception("Failed to initialize connection pool")
                 raise DatabaseConnectionError(f"Pool initialization failed: {e}") from e
 
-    # ----------------------------------------------------------------------
     # SAFE POOL TEARDOWN
-    # ----------------------------------------------------------------------
     @classmethod
     def destroy_pool(cls) -> None:
         """
@@ -111,9 +106,7 @@ class DatabaseConnection:
         cls._pool = None
         cls._pool_params = None
 
-    # ----------------------------------------------------------------------
     # CURSOR CONTEXT MANAGER
-    # ----------------------------------------------------------------------
     @staticmethod
     @contextmanager
     def cursor(conn: MySQLConnection, buffered: bool = True):
@@ -123,9 +116,8 @@ class DatabaseConnection:
         finally:
             cur.close()
 
-    # ----------------------------------------------------------------------
+
     # CONNECTION CONTEXT MANAGER
-    # ----------------------------------------------------------------------
     @classmethod
     @contextmanager
     def get_connection(
@@ -155,9 +147,7 @@ class DatabaseConnection:
             if conn:
                 conn.close()
 
-    # ----------------------------------------------------------------------
-    # TEST CONNECTION
-    # ----------------------------------------------------------------------
+    # TEST CONNECTION - for failfast
     @classmethod
     def test_connection(cls, config_obj: Dict[str, Any]) -> None:
         """

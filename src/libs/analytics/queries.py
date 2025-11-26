@@ -18,7 +18,6 @@ class AnalyticsQueries:
         - country_code: ISO 2-letter country code
         - average_number_seconds: Average test duration
         
-        Sorted alphabetically by country code.
         """
         return f"""
         SELECT 

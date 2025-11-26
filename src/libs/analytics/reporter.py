@@ -26,7 +26,7 @@ class AnalyticsReporter:
             config_obj: The global configuration object (ConfigReader)
         """
         self.tablename = tablename
-        self.config = config_obj # STORE THE CONFIG OBJECT HERE
+        self.config = config_obj 
         self.queries = AnalyticsQueries()
         # NOTE: If DatabaseConnection pool needs initialization, it must be done 
         # using self.config before the first connection is made.
@@ -38,9 +38,6 @@ class AnalyticsReporter:
         try:
             # Ensure DB pool is initialized if the connection module relies on it
             DatabaseConnection.initialize_pool(self.config)
-            
-            # The 'with DatabaseConnection()' context manager must provide a 
-            # connection object compatible with pd.read_sql
             with DatabaseConnection.get_connection() as conn: 
                 df = pd.read_sql(query, conn)
             return df
@@ -103,7 +100,7 @@ class AnalyticsReporter:
         df = self._execute_query(query)
         
         # Write to CSV
-        output_path.parent.mkdir(parents=True, exist_ok=True) # Ensure directory exists
+        output_path.parent.mkdir(parents=True, exist_ok=True)
         df.to_csv(output_path, index=False, header=False, quoting=csv.QUOTE_ALL)
         
         count = df['count'].iloc[0]
@@ -132,7 +129,7 @@ class AnalyticsReporter:
     )
         
         # Write to CSV
-        output_path.parent.mkdir(parents=True, exist_ok=True) # Ensure directory exists
+        output_path.parent.mkdir(parents=True, exist_ok=True)
         df.to_csv(output_path, index=False, header=False, quoting=csv.QUOTE_ALL, lineterminator='\n')
         
         logger.info(f"Calculated times for {len(df)} countries")
@@ -153,15 +150,13 @@ class AnalyticsReporter:
         """
         min_visitors = self.config.get('job_params.min_unique_visitors', 10000)
         logger.info(f"Generating unique visitors report (min={min_visitors:,})...")
-        
-        # NOTE: min_visitors must be retrieved from config if it is dynamic
-        # For simplicity, we use the default of 10000 here unless specified otherwise
+
         
         query = self.queries.unique_visitors_by_country(self.tablename, min_visitors)
         df = self._execute_query(query)
         
         # Write to CSV
-        output_path.parent.mkdir(parents=True, exist_ok=True) # Ensure directory exists
+        output_path.parent.mkdir(parents=True, exist_ok=True)
         df.to_csv(output_path, index=False, header=False, quoting=csv.QUOTE_ALL, lineterminator='\n')
         
         logger.info(f"Found {len(df)} countries with {min_visitors:,}+ unique visitors")
@@ -180,21 +175,18 @@ class AnalyticsReporter:
         Generate all standard reports using configuration for output file paths.
         """
         results = {}
-        
-        # 1. FIX: Retrieve the base directory and file names directly
 
         # Get the results directory, defaulting to 'results'
         results_dir_path = Path(self.config.get('paths.results_dir', 'results'))
         
         # Retrieve filenames, providing a default string if the config is missing
-        count_filename = self.config.get('output_files.counts', 'total_count.csv')
+        count_filename = self.config.get('output_files.counts', 'count.csv')
         times_filename = self.config.get('output_files.country_times', 'country_times.csv')
         uniques_filename = self.config.get('output_files.country_uniques', 'country_uniques.csv')
                 
-        # 2. Pass the constructed Path objects
-        
+        #Pass the constructed Path objects
         results['count'] = self.total_record_count(
-            results_dir_path / count_filename, # This join is now (Path / str)
+            results_dir_path / count_filename,
             verify_results
         )
         
