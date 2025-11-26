@@ -2,9 +2,7 @@ import io
 import os
 import zipfile
 from pathlib import Path
-
 import pytest
-
 from src.libs.ingestion.extractor import ArchiveExtractor
 from src.libs.utils.exceptions import ExtractionError
 

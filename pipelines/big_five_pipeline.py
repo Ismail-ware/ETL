@@ -8,6 +8,7 @@ from typing import Optional, Dict, Any
 from src.libs.utils.config_reader import ConfigReader
 from src.libs.utils.logger import setup_logging
 from src.libs.utils.exceptions import PipelineError
+from src.libs.utils.make_classes import make_classes
 from src.libs.database.connection import DatabaseConnection
 from src.libs.database.loader import DataLoader
 from src.libs.ingestion.downloader import FileDownloader
@@ -344,6 +345,7 @@ def main() -> int:
             dry_run=dry_run
         )
         results = pipeline.run()
+        make_classes()
         
         # Success
         return 0

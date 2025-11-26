@@ -56,6 +56,3 @@ def make_classes():
     assert j1.results == 55
     assert j2.results == 5.5
     assert jobs == [j1, j2]
-
-
-__all__ = ["make_classes"]

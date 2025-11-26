@@ -3,7 +3,6 @@ import threading
 from contextlib import contextmanager
 from dataclasses import dataclass
 from typing import Any, Optional, Generator, Dict
-
 import mysql.connector
 from mysql.connector.pooling import MySQLConnectionPool, MySQLConnection
 from mysql.connector import Error as MySQLError

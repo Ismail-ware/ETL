@@ -3,9 +3,7 @@ from pathlib import Path
 import io
 import types
 import requests
-
 import pytest
-
 from src.libs.ingestion.downloader import FileDownloader
 from src.libs.utils.exceptions import DownloadError
 

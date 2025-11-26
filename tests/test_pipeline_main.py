@@ -3,9 +3,7 @@ import sys
 import json
 from pathlib import Path
 import tempfile
-
 import pytest
-
 from src.libs.utils.exceptions import ValidationError
 
 
@@ -25,7 +23,7 @@ def test_main_valid_config_dry_run(tmp_path, monkeypatch):
         "job_mapping": {
             "zip_archive": {"file_name": "archive.zip", "checksum": "{zip_checksum}"},
             "file_extract": {"file_name": "data.csv", "checksum": "{csv_checksum}"},
-            "source_url": "http://example.com/archive.zip",
+            "source_url": "http://tested.com/archive.zip",
             "table_name": "users"
         },
         "paths": {"data_dir": str(tmp_path / 'data'), "results_dir": str(tmp_path / 'results')},
@@ -61,7 +59,7 @@ def test_main_invalid_config_fails(tmp_path, monkeypatch):
         "job_mapping": {
             "zip_archive": {"file_name": "archive.zip", "checksum": ""},
             "file_extract": {"file_name": "data.csv", "checksum": ""},
-            "source_url": "http://example.com/archive.zip",
+            "source_url": "http://tested.com/archive.zip",
             "table_name": "users"
         },
         "paths": {"data_dir": str(tmp_path / 'data'), "results_dir": str(tmp_path / 'results')},

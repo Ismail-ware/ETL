@@ -91,3 +91,10 @@ Traceback (most recent call last):
   File "/Users/ismail/data-engineer-takehome-ismail/src/libs/database/connection.py", line 176, in test_connection
     raise DatabaseConnectionError("Unexpected test query result")
 src.libs.utils.exceptions.DatabaseConnectionError: Unexpected test query result
+2025-11-26 12:33:52 - pipeline - INFO - __init__:46 - DRY-RUN MODE enabled - no changes will be made
+2025-11-26 12:33:52 - pipeline - INFO - __init__:78 - Pipeline initialization complete
+2025-11-26 12:33:52 - pipeline - INFO - run:90 - BIG FIVE PERSONALITY DATA PIPELINE - START
+2025-11-26 12:33:52 - pipeline - INFO - run:96 - [Pre-flight] Testing runtime resources...
+2025-11-26 12:33:52 - pipeline - INFO - _run_preflight_checks:169 - Testing database connection...
+2025-11-26 12:33:52 - pipeline - INFO - _run_preflight_checks:188 - All pre-flight checks passed
+2025-11-26 12:33:52 - pipeline - INFO - run:100 - Dry-run completed - all checks passed

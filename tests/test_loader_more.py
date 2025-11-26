@@ -2,10 +2,8 @@ import os
 import sqlite3
 import tempfile
 from pathlib import Path
-
 import pandas as pd
 import pytest
-
 from src.libs.database.loader import DataLoader
 from src.libs.utils.exceptions import ValidationError, DataLoadError
 
